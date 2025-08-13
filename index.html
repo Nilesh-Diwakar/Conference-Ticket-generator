@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference Ticket Generator</title>
+    <link rel="stylesheet" href="./output.css">
+    <link rel="shortcut icon" href="./images/favicon-32x32.png" type="image/x-icon">
+</head>
+<body class="overflow-x-hidden bg-[url(./images/background-mobile.png)] bg-cover font-Inconsolata md:bg-[url(./images/background-tablet.png)] lg:bg-[url(./images/background-desktop.png)]">
+    <div id="wrapper" class="w-screen min-h-screen relative z-0">
+
+        <img src="./images/pattern-squiggly-line-top.svg" alt="bottom-pattern-img" class="absolute right-0 -top-1 z-[-1] w-[25%] h-auto">
+
+        <img src="./images/pattern-squiggly-line-bottom-mobile-tablet.svg" alt="bottom-pattern-img" class="absolute -bottom-32 z-[-1] w-[60%] h-auto min-[64rem]:hidden">
+        <img src="./images/pattern-squiggly-line-bottom-desktop.svg" alt="bottom-desktop-pattern-img" class="max-[64rem]:hidden absolute -bottom-32 z-[-1] w-[60%] h-auto">
+
+        <!--Form  -->
+        <div id="form-content" class="max-w-full mx-7 mt-8 mb-20 flex flex-col justify-center z-20 md:max-w-4/5 md:mx-auto">
+            <img src="./images/logo-full.svg" alt="logo-img" class="h-auto self-center md:w-65 lg:w-80" >
+
+            <h2 class="text-Neutral0 text-2xl font-semibold text-center mt-7 md:text-3xl">Your Journey to Coding Conf 2025 Starts Here!</h2>
+
+            <p class="text-Neutral500 text-lg px-1 text-center mt-3 md:text-xl">Secure your spot at next year's biggest coding conference.</p>
+
+            <!-- this div is just to add media querry -->
+            <div class="max-w-full flex flex-col justify-center z-20 sm:max-w-5/6 sm:mx-auto lg:max-w-5/6">
+                <p class="text-Neutral300 mt-7 mb-2 text-lg font-semibold">Upload Avtar</p>
+                
+                <label id="drop-area" for="input-file" class="border-dashed border-3 border-Neutral500 rounded-xl py-3 px-3.25 bg-Neutral500/15 hover:cursor-pointer hover:bg-Neutral500/50">
+    
+                    <input type="file" accept="image/*" id="input-file" class="hidden">
+                    
+                        <!-- before uploading avtar -->
+                        <div id="design-form-unfilled" class="flex flex-col items-center gap-4">
+                            <div class="w-13 h-13 bg-Neutral700/65 rounded-xl flex flex-col justify-center items-center border-2 border-Neutral500/65">
+                                <img src="./images/icon-upload.svg" alt="upload-icon">
+                            </div>
+                            <p class="text-Neutral500">Drag and drop or click to upload</p>
+                        </div>
+    
+                        <!-- after uploading avtar -->
+                        <div id="design-form-filling" class="hidden flex-col items-center gap-3">
+                            <img src="./images/image-avatar.jpg" alt="avtar-icon" class="w-13 h-13 rounded-xl border-2 border-Neutral500/65">
+            
+                            <div class="flex justify-center flex-row gap-3 w-full">
+                                <button class="text-Neutral500 text-lg bg-Neutral700/65 px-2 rounded-lg ">Remove image</button>
+                                <button class="text-Neutral500 text-lg bg-Neutral700/65 px-2 rounded-lg ">Change image</button>
+                            </div>
+                        </div>
+                    </input>
+    
+                </label>
+                
+                <div id="image-error" class="mt-3 flex gap-3">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 16 16" class="stroke-Neutral500">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"/><path d="M8.004 10.462V7.596ZM8 5.57v-.042Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.004 10.462V7.596M8 5.569v-.042"/>
+                    </svg>
+                    <p class="text-Neutral500 text-xs">Upload your photo (JPG or PNG, max size: 500KB).</p>
+
+                    <!-- show on error:- -->
+                    <svg width="20" height="20" fill="none" viewBox="0 0 16 16" class="stroke-Orange700 hidden">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"/><path d="M8.004 10.462V7.596ZM8 5.57v-.042Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.004 10.462V7.596M8 5.569v-.042"/>
+                    </svg>
+                    <p class="hidden text-Orange700 text-xs">File too large or wrong type. Please upload a photo under 500KB in JPG or PNG</p>
+                </div>
+    
+                <form id="detail-container" class="mt-4 flex flex-col gap-3">
+                    
+                    <div id="name-error" class="flex flex-col">
+                        <label for="full-name" class="text-lg text-Neutral0 py-2">Full Name</label>
+                        <input type="text" name="full-name" id="full-name" class="bg-Neutral500/15 outline outline-Neutral500 rounded-md h-10 placeholder-Neutral500 text-lg p-3 text-Neutral300 font-normal hover:cursor-pointer hover:bg-Neutral500/50">
+                        <div class="mt-3 hidden gap-3">
+                            <svg width="20" height="20" fill="none" viewBox="0 0 16 16" class="stroke-Orange700">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"/><path d="M8.004 10.462V7.596ZM8 5.57v-.042Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.004 10.462V7.596M8 5.569v-.042"/>
+                            </svg>
+                            <p class="text-Orange700 text-xs">Full Name Can't be empty!</p>
+                        </div>
+                    </div>
+    
+                    <div id="email-error" class="flex flex-col">
+                        <label for="email" class="text-lg text-Neutral0 py-2">Email Address</label>
+                        <input type="email" name="email" id="email" placeholder="example@email.com" class="bg-Neutral500/15 outline outline-Neutral500 rounded-md h-10 placeholder-Neutral500 text-lg p-3 text-Neutral300 font-normal hover:bg-Neutral500/50">
+                        <div class="mt-3 hidden gap-3">
+                            <svg width="20" height="20" fill="none" viewBox="0 0 16 16" class="stroke-Orange700">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"/><path d="M8.004 10.462V7.596ZM8 5.57v-.042Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.004 10.462V7.596M8 5.569v-.042"/>
+                            </svg>
+                            <p class="text-Orange700 text-xs">Please enter a valid email address.</p>
+                        </div>
+                    </div>
+    
+                    <div id="github-error" class="flex flex-col">
+                        <label for="github" class="text-lg text-Neutral0 py-2">GitHub Username</label>
+                        <input type="text" name="github" id="github" placeholder="@yourusername" class="bg-Neutral500/15 outline outline-Neutral500 rounded-md h-10 placeholder-Neutral500 text-lg p-3 text-Neutral300 font-normal  hover:bg-Neutral500/50">
+                        <div class="mt-3 hidden gap-3">
+                            <svg width="20" height="20" fill="none" viewBox="0 0 16 16" class="stroke-Orange700">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"/><path d="M8.004 10.462V7.596ZM8 5.57v-.042Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.004 10.462V7.596M8 5.569v-.042"/>
+                            </svg>
+                            <p class="text-Orange700 text-xs">GitHub UserName Can't be empty!</p>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="bg-Orange500  mt-3 rounded-md py-3 text-Neutral900/85 text-xl font-extrabold hover:cursor-pointer hover:bg-Orange700 hover:text-Neutral900">Generate My Ticket</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Ticket -->
+        <div id="ticket-content" class="max-w-full mx-7 mt-8 mb-20 hidden flex-col items-center z-20 md:max-w-4/5 md:mx-auto">
+            <img src="./images/logo-full.svg" alt="logo-img" class="h-auto self-center md:w-65 lg:w-80" >
+
+            <!-- this div is just to add media querry -->
+            <div class="max-w-full flex flex-col justify-center z-20 sm:max-w-5/6 sm:mx-auto lg:max-w-5/6">                
+                <h2 class="text-Neutral0 text-3xl font-semibold text-center mt-7">Congrats, <span id="ticket-name" class="bg-gradient-text text-transparent bg-clip-text font-extrabold">Nilesh Diwakar</span>! Your ticket is ready.</h2>
+    
+                <p class="text-Neutral300 text-xl px-1 text-center mt-3">We've emailed your ticket to <span  id="ticket-email" class="text-Orange500">nilesh@xyz.com</span> and will send updates in the run up to the event.</p>
+    
+                <!-- ticket svg is in 15*7 -->
+                <div class="w-full max-w-120 p-1 mt-15 bg-[url(./images/pattern-ticket.svg)] bg-cover aspect-15/7 self-center grid grid-cols-6 gap-2">
+                    
+                    <div class="flex flex-col justify-between gap-3 col-span-5 p-2">
+                        <div class="flex gap-2 xs:gap-3">
+                            <svg class="w-[10%] self-start mt-1" fill="none" viewBox="0 0 40 40">
+                                <path fill="#F57463" d="M0 36c6.628 0 12-5.373 12-12S6.628 12 0 12v8.4a3.6 3.6 0 1 1 0 7.2V36ZM40 16c-2.05-.65-4.234-1-6.5-1C21.626 15 12 24.626 12 36.5c0 1.192.097 2.361.283 3.5h13.36A8.6 8.6 0 0 1 40 30.869V16ZM2.11 0C3.103 9 10.734 16 20 16S36.895 9 37.89 0H25.017a5.402 5.402 0 0 1-10.035 0H2.11Z"/>
+                            </svg>
+                            <div class="flex flex-col gap-2 xs:gap-3">
+                                <h2 class="text-Neutral0 text-xl font-bold leading-5 xs:text-3xl">Coding Conf</h2>
+                                <p class="text-Neutral500 text-xs font-medium xs:text-base">Aug 2, 2025 / Austin, TX</p>
+                            </div>
+                        </div>
+        
+                        <div class="flex gap-2 items-center">
+                            <div class="w-10 h-10 rounded-lg xs:w-13 xs:h-13">    
+                                <img src="./images/image-avatar.jpg" alt="avtar-img" id="ticket-avtar" class="w-full rounded-lg">
+                             </div>
+        
+                            <div class="flex flex-col justify-between h-10 xs:h-14 xs:p-2 xs:gap-2">
+                                <h2 id="ticket-username" class="text-Neutral300 text-lg font-semibold xs:text-2xl leading-3">Nilesh Diwakar</h2>
+                                <div class="flex gap-1">
+                                    <svg  class="w-5 xs:w-7" fill="none" viewBox="0 0 22 23">
+                                        <path fill="#D1D0D5" fill-rule="evenodd" d="M13.022 15.221c.08.268.11.55.088.833l.002.44a.66.66 0 0 1-1.32 0v-.492c.025-.336-.074-.61-.276-.821a.66.66 0 0 1 .405-1.112c1.536-.17 2.559-.704 2.559-2.763 0-.515-.196-1.004-.55-1.375a.66.66 0 0 1-.142-.687c.108-.29.14-.598.096-.897-.225.076-.578.233-1.064.559a.66.66 0 0 1-.542.088 5.81 5.81 0 0 0-3.071 0 .66.66 0 0 1-.543-.088c-.48-.322-.831-.48-1.064-.556-.043.299-.01.606.096.895a.66.66 0 0 1-.14.684c-.359.377-.554.87-.551 1.39 0 2.032 1.027 2.576 2.568 2.768a.66.66 0 0 1 .394 1.112.992.992 0 0 0-.276.756l.001.475c0 .29-.192.549-.47.632a4.082 4.082 0 0 1-1.164.189c-1.22 0-1.799-.735-2.177-1.216-.157-.199-.319-.404-.43-.43a.66.66 0 0 1 .32-1.282c.55.137.867.54 1.147.895.377.478.64.817 1.449.691a2.174 2.174 0 0 1 .096-.683c-1.18-.31-2.778-1.177-2.778-3.904a3.296 3.296 0 0 1 .659-2 3.125 3.125 0 0 1 .17-1.948A.661.661 0 0 1 6.936 7c.192-.058.899-.166 2.214.648a7.105 7.105 0 0 1 3.186 0c1.315-.813 2.021-.704 2.213-.648a.66.66 0 0 1 .42.373c.267.62.325 1.3.172 1.949.428.57.66 1.26.66 1.984 0 2.76-1.596 3.617-2.778 3.915Zm1.252-11.853H6.846c-2.912 0-4.866 2.05-4.866 5.086v6.987c0 3.045 1.954 5.087 4.866 5.087h7.428c2.912 0 4.866-2.042 4.866-5.087V8.454c0-3.036-1.954-5.086-4.866-5.086Z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <p id="ticket-github-name" class="text-Neutral500 text-base xs:text-lg">
+                                        @nilesh-GitHub
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <div class="col-span-1 flex justify-center items-center">
+                        <span id="ticket-number" class="[writing-mode:vertical-rl] text-Neutral500/70 text-2xl font-semibold xs:text-3xl">#01609</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+</html>
