@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import "tailwindcss";
+
+@theme{
+    /* to apply on text:- */
+    /* bg-gradient-text text-transparent bg-clip-text */
+--background-image-gradient-text: linear-gradient(to right, hsl(7, 86%, 67%) , hsl(0, 0%, 100%));
+
+--font-Inconsolata: "Inconsolata", monospace;
+--color-Neutral0: hsl(0, 0%, 100%);
+--color-Neutral300: hsl(252, 6%, 83%);
+--color-Neutral500: hsl(245, 15%, 58%);
+--color-Neutral700: hsl(245, 19%, 35%);
+--color-Neutral900: hsl(248, 70%, 10%);
+
+--color-Orange500: hsl(7, 88%, 67%);
+--color-Orange700: hsl(7, 71%, 60%);
+
+--breakpoint-xs: 27rem;
+}
